@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=35">
+<link rel="stylesheet" href="../assets/style.css?v=36">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -63,13 +63,24 @@
     </a>
 
     <span class="header-spacer"></span>
+
+    <!-- Anchor links show on wide screens only (style.css section 4). -->
+    <nav class="header-nav" aria-label="Page sections">
+      <a href="#features">Features</a>
+      <a href="#parents">For parents</a>
+      <a href="#research">Research</a>
+    </nav>
+
+    <!-- On a phone site.js swaps the link for the visitor's own store.
+         Elsewhere the button scrolls to the store buttons in the hero. -->
+    <a class="btn btn-small" href="#get" data-getapp>Get the app</a>
   </div>
 </header>
 
 <main>
 
   <!-- ====================== HERO ====================== -->
-  <section class="hero">
+  <section class="hero" id="get">
     <div class="wrap">
 
       <h1 class="reveal">Learn up to 2x faster<em>with a leading AI teacher</em></h1>
@@ -135,7 +146,7 @@
   <!-- ====================== FEATURES ====================== -->
   <!-- The dashed spine between blocks mirrors the space map inside the app:
        the page itself is a journey with stops. Hidden on narrow screens. -->
-  <section class="features wrap">
+  <section class="features wrap" id="features">
 
     <article class="feature feature--book reveal">
       <span class="stop" aria-hidden="true"></span>
@@ -253,7 +264,7 @@
   </section>
 
   <!-- ====================== FOR PARENTS ====================== -->
-  <section class="parents">
+  <section class="parents" id="parents">
     <div class="wrap">
       <div class="section-head reveal">
         <h2>Your child gets a teacher.<em>You know it is safe.</em></h2>
@@ -336,6 +347,6 @@
   </div>
 </footer>
 
-<script src="../assets/site.js?v=35"></script>
+<script src="../assets/site.js?v=36"></script>
 </body>
 </html>

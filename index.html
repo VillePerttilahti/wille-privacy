@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=35">
+<link rel="stylesheet" href="assets/style.css?v=36">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -93,13 +93,24 @@
     </a>
 
     <span class="header-spacer"></span>
+
+    <!-- Ankkurilinkit näkyvät vain leveällä näytöllä (style.css kohta 4). -->
+    <nav class="header-nav" aria-label="Sivun osiot">
+      <a href="#ominaisuudet">Ominaisuudet</a>
+      <a href="#vanhemmille">Vanhemmille</a>
+      <a href="#tutkimus">Tutkimus</a>
+    </nav>
+
+    <!-- Puhelimella site.js vaihtaa osoitteeksi kävijän oman kaupan.
+         Muualla nappi vierittää heron latausnappien kohdalle. -->
+    <a class="btn btn-small" href="#lataa" data-getapp>Lataa ilmaiseksi</a>
   </div>
 </header>
 
 <main>
 
   <!-- ====================== HERO ====================== -->
-  <section class="hero">
+  <section class="hero" id="lataa">
     <div class="wrap">
 
       <h1 class="reveal">Opi jopa 2x nopeammin<em>Johtavan tekoälyopettajan kanssa</em></h1>
@@ -165,7 +176,7 @@
   <!-- ====================== OMINAISUUDET ====================== -->
   <!-- Pysäkkiviiva kulkee lohkojen välissä: sivu on matka, kuten apin
        avaruuskarttakin. Piilotetaan kapealla näytöllä. -->
-  <section class="features wrap">
+  <section class="features wrap" id="ominaisuudet">
 
     <article class="feature feature--book reveal">
       <span class="stop" aria-hidden="true"></span>
@@ -281,7 +292,7 @@
   </section>
 
   <!-- ====================== VANHEMMILLE ====================== -->
-  <section class="parents">
+  <section class="parents" id="vanhemmille">
     <div class="wrap">
       <div class="section-head reveal">
         <h2>Lapsi saa oman opettajan.<em>Sinä tiedät että se on turvallinen.</em></h2>
@@ -364,6 +375,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=35"></script>
+<script src="assets/site.js?v=36"></script>
 </body>
 </html>

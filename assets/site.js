@@ -9,6 +9,7 @@
    ========================================================================== */
 
 var APP_STORE_URL = "https://apps.apple.com/app/id6776587160";
+var PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=fi.wille.wille";
 /* Maakoodi (/fi/) jätetty pois tarkoituksella: Apple ohjaa kävijän
    automaattisesti hänen oman maansa App Storeen. Maakoodilla
    englanninkielisen sivun kävijä päätyisi Suomen kauppaan. */
@@ -107,7 +108,30 @@ var APP_STORE_URL = "https://apps.apple.com/app/id6776587160";
     }
   );
 
-  /* --- 5. Vuosiluku alatunnisteeseen ------------------------------------ */
+  /* --- 5. Yläpalkin latausnappi ------------------------------------------ */
+  /* Puhelimella ja tabletilla nappi vie suoraan kävijän omaan kauppaan.
+     Työpöydällä kauppaa ei voi päätellä, joten nappi jää ankkuriksi, joka
+     vierittää heron latausnappien kohdalle.
+
+     iPadOS esiintyy Macina, joten se tunnistetaan kosketuspisteistä. */
+
+  var ua = navigator.userAgent || "";
+  var kauppa = null;
+  if (/android/i.test(ua)) {
+    kauppa = PLAY_STORE_URL;
+  } else if (/iphone|ipad|ipod/i.test(ua) ||
+             (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)) {
+    kauppa = APP_STORE_URL;
+  }
+
+  if (kauppa) {
+    Array.prototype.forEach.call(
+      document.querySelectorAll("[data-getapp]"),
+      function (a) { a.href = kauppa; a.rel = "noopener"; }
+    );
+  }
+
+  /* --- 6. Vuosiluku alatunnisteeseen ------------------------------------ */
 
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();
