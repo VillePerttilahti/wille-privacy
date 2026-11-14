@@ -29,7 +29,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../assets/style.css?v=33">
+<link rel="stylesheet" href="../assets/style.css?v=34">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -79,23 +79,45 @@
       </p>
 
       <div class="store-badges reveal">
-        <a class="store-badge" href="https://apps.apple.com/app/id6776587160" rel="noopener">
-          <img src="../assets/badges/appstore-en.svg" height="56" alt="Download on the App Store">
+        <a class="store-badge" href="https://apps.apple.com/app/id6776587160" rel="noopener" aria-label="Download on the App Store">
+          <span class="sb-crop sb-as sb-logo"></span><span class="sb-crop sb-as sb-name"></span>
         </a>
-        <a class="store-badge" href="https://play.google.com/store/apps/details?id=fi.wille.wille" rel="noopener">
-          <img src="../assets/badges/googleplay-en.png" height="56" alt="Get it on Google Play">
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=fi.wille.wille" rel="noopener" aria-label="Get it on Google Play">
+          <span class="sb-crop sb-gp sb-logo"></span><span class="sb-crop sb-gp sb-name"></span>
         </a>
       </div>
       <p class="store-tagline reveal"><span>Start for free</span></p>
 
-      <div class="hero-figure hero-figure--anim glow-wrap reveal">
-        <canvas class="hero-canvas" width="912" height="1808" aria-hidden="true"></canvas>
-        <img class="hero-fallback" src="../assets/hero/hero-poster.webp"
-             width="912" height="1808" alt="The Will·e home screen on an iPhone">
-        <video class="hero-video" autoplay muted playsinline preload="auto"
-               aria-hidden="true" tabindex="-1">
-          <source src="../assets/hero/hero.mp4" type="video/mp4">
-        </video>
+      <!-- Hero animation: material -> questions -> game -> explanation.
+           Styles and timeline: style.css section 22. -->
+      <div class="hd reveal">
+        <div class="hd-stage">
+          <div class="hd-phone">
+            <div class="hd-screen">
+              <div class="hd-drop" aria-hidden="true">+</div>
+              <div class="hd-gen" aria-hidden="true">
+                <i class="hd-spark k1">✦</i><i class="hd-spark k2">✦</i><i class="hd-spark k3">✦</i><i class="hd-spark k4">✦</i>
+                <span class="hd-qcard q1">?</span><span class="hd-qcard q2">?</span><span class="hd-qcard q3">?</span>
+              </div>
+              <div class="hd-scr hd-scr-q">
+                <img src="../assets/shots/en/tvt.webp" width="900" height="1955"
+                     alt="The True or false game with a question about the Solar System">
+              </div>
+              <div class="hd-scr hd-scr-a">
+                <img src="../assets/shots/en/multi.webp" width="900" height="1955"
+                     alt="The multiple choice game with explanations">
+                <span class="hd-ring" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <img class="hd-page" src="../assets/shots/en/book.webp" width="560" height="840"
+               alt="Study material about the Solar System">
+        </div>
+        <ol class="hd-steps">
+          <li class="s1"><b>1</b><span>Add your study material</span></li>
+          <li class="s2"><b>2</b><span>Will·e turns it into a game</span></li>
+          <li class="s3"><b>3</b><span>Every answer is explained</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -220,7 +242,9 @@
       </div>
       <div class="feature-shot glow-wrap">
         <span class="shot">
-          <img src="../assets/shots/en/space.webp" width="645" height="1398"
+          <!-- Same image as the Finnish page until an English screenshot exists.
+               en/space.webp is still a placeholder. -->
+          <img src="../assets/shots/fi/space.webp" width="645" height="1398"
              alt="The space journey map screen" loading="lazy">
         </span>
       </div>
@@ -312,6 +336,6 @@
   </div>
 </footer>
 
-<script src="../assets/site.js?v=33"></script>
+<script src="../assets/site.js?v=34"></script>
 </body>
 </html>

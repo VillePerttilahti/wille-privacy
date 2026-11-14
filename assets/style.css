@@ -622,8 +622,8 @@ p { margin: 0; }
 
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .3, 1);
+  transform: translateY(12px);
+  transition: opacity .35s ease, transform .35s cubic-bezier(.2, .7, .3, 1);
 }
 
 .reveal.in { opacity: 1; transform: none; }
@@ -876,97 +876,314 @@ p { margin: 0; }
 
 /* --- 22. Heron animaatio -------------------------------------------------- */
 /*
-   3D-puhelin, joka kääntyy paljastaen sovelluksen etusivun.
+   Aineistosta peliksi: opiskeluaineisto lentää puhelimeen, hajoaa
+   kysymyskorteiksi, muuttuu peliksi ja päättyy selitykseen.
 
-   TEKNIIKKA: "stacked alpha video". Video on kaksinkertaisen korkuinen —
-   yläpuolisko on väri, alapuolisko sama kuva läpinäkyvyytenä mustavalkoisena.
-   WebGL yhdistää ne kankaalle.
+   Kaikki on CSS:ää ja tavallisia kuvakaappauksia (book, tvt, multi), joten
+   kieliversio vaihtuu pelkästään kuvat ja kolme vaihetekstiä vaihtamalla.
+   Videota ei ole.
 
-   Miksi näin: läpinäkyvää videota ei ole yhtenäisesti tuettu. WebM/VP9-alfa
-   ei toimi Safarissa, ja HEVC-alfa vaatii Applen omat työkalut. Kun alfa
-   hoidetaan itse, riittää tavallinen H.264 — se toistuu joka selaimessa,
-   ja tiedosto on pienempi kuin kummassakaan natiivissa vaihtoehdossa.
-
-   Video on 912 px leveä eli kaksinkertainen näyttökokoon nähden, joten se
-   on terävä myös retinanäytöllä.
-
-   Jos WebGL ei ole käytettävissä tai liike on vähennetty, kangas piilotetaan
-   ja tilalla näkyy .hero-fallback — videon viimeinen ruutu läpinäkyvänä
-   WebP-kuvana. Mikään ei jää tyhjäksi.
+   Aikajana: jokainen osa käyttää samaa kestoa (--T), joten ne pysyvät
+   tahdissa. Animaatio pyörii vain, kun .hd:llä on luokka .run — site.js
+   lisää sen, kun puhelin on näkyvissä (kohta 3).
 */
 
-.hero-figure--anim {
-  position: relative;
-  width: min(460px, 88vw);
+.hd {
+  --T: 11s;                      /* koko silmukan kesto */
+  --pw: min(292px, 62vw);        /* puhelimen leveys */
+  --bw: min(170px, 30vw);        /* aineistosivun leveys */
+  margin: 48px 0 84px;
+  display: flex;
+  flex-direction: column;
 }
 
-/* Videolla ei ole .shot-kehystä, joten siltä puuttui kehyksen tiivis
-   kultahalo — vain leveä taustahehku jäi. Tässä se korvataan toisella,
-   kapeammalla kerroksella, jotta valo on yhtä voimakas kuin lohkojen
-   kuvakaappauksilla. */
-.hero-figure--anim::after {
+.hd-stage {
+  position: relative;
+  width: var(--pw);
+  margin-inline: auto;
+  translate: calc(var(--bw) * .36) 0;
+}
+/* Yksi hillitty kultahalo puhelimen takana. */
+.hd-stage::before {
   content: "";
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 50%;
+  width: 150%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(closest-side, rgba(255, 190, 40, .22), transparent 72%);
+  filter: blur(30px);
+  pointer-events: none;
+}
+
+.hd-phone {
+  padding: 2px;
+  border-radius: 38px;
+  background: var(--rim);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, .7);
+}
+.hd-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 36px;
+  aspect-ratio: 900 / 1955;
+  background: linear-gradient(180deg, #3A2FD8 0%, #6A2BCB 55%, #A12DB6 100%);
+}
+
+/* Tyhjä tila: pudotusalue, johon aineisto lentää. */
+.hd-drop {
+  position: absolute;
+  inset: 30% 18%;
+  border: 2px dashed rgba(255, 255, 255, .45);
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font: 300 3rem/1 var(--body);
+  color: rgba(255, 255, 255, .7);
+}
+
+/* Generointi: kolme kysymyskorttia ponnahtaa viuhkaksi, tähdet tuikkivat. */
+.hd-gen { position: absolute; inset: 0; opacity: 0; }
+.hd-qcard {
   position: absolute;
   left: 50%;
   top: 50%;
-  z-index: -1;
-  /* Puhelimen muotoinen, sumennettu kultapinta.
-
-     EI box-shadow: läpinäkyvällä elementillä varjo jättää laatikon oman
-     alueen kohdalle reiän, ja sen raja näkyi tummana kaistaleena puhelimen
-     alapuolella. .shot-kehys ei kärsi tästä, koska sillä on läpinäkymätön
-     tausta. Sumennettu taustaväri täyttää alueen, joten reikää ei synny. */
-  width: 58%;
-  height: 64%;
-  transform: translate(-50%, -50%);
-  border-radius: 18%;
-  background: rgba(255, 182, 30, .52);
-  filter: blur(54px);
-  pointer-events: none;
+  width: 30%;
+  aspect-ratio: 3 / 4;
+  margin: -20% 0 0 -15%;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  opacity: 0;
+  background: linear-gradient(160deg, rgba(255, 255, 255, .28), rgba(255, 255, 255, .10));
+  border: 1.5px solid rgba(255, 255, 255, .55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .35);
+  font: 800 calc(var(--pw) * .17) / 1 var(--display);
+  color: var(--neon);
 }
-
-/* Taustahehku hieman voimakkaammaksi samasta syystä. */
-.hero-figure--anim.glow-wrap::before {
-  background: radial-gradient(closest-side,
-              rgba(255, 195, 40, .34), rgba(255, 165, 20, .16) 55%, transparent 78%);
-}
-
-.hero-canvas,
-.hero-fallback {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-/* Kangas piilossa kunnes WebGL on varmasti käynnissä. */
-.hero-canvas { display: none; }
-.hero-figure--anim.on .hero-canvas { display: block; }
-.hero-figure--anim.on .hero-fallback { display: none; }
-
-/* Videoelementti on vain datan lähde WebGL:lle, sitä ei näytetä.
-
-   MUTTA: sitä ei saa piilottaa display:none:lla, 1×1 pikseliin eikä
-   opacity: 0:aan. iOS Safari kieltäytyy toistamasta videota jota se pitää
-   näkymättömänä, jolloin kangas jää tyhjäksi ja tilalle tulee varakuva.
-   Siksi elementti on oikean kokoinen ja lähes läpinäkyvä, kankaan takana. */
-.hero-video {
+.hd-qcard.q2 { z-index: 1; }
+.hd-spark {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: auto;
-  opacity: 0.001;
-  z-index: -1;
-  pointer-events: none;
+  font-style: normal;
+  color: var(--neon);
+  font-size: calc(var(--pw) * .07);
+  animation: hd-twinkle 1.1s ease-in-out infinite;
+}
+.hd-spark.k1 { left: 16%; top: 30%; }
+.hd-spark.k2 { right: 14%; top: 34%; animation-delay: .25s; font-size: calc(var(--pw) * .05); }
+.hd-spark.k3 { left: 24%; bottom: 31%; animation-delay: .5s; font-size: calc(var(--pw) * .05); }
+.hd-spark.k4 { right: 20%; bottom: 29%; animation-delay: .75s; }
+@keyframes hd-twinkle {
+  0%, 100% { transform: scale(.4) rotate(0deg); opacity: .2; }
+  50% { transform: scale(1) rotate(45deg); opacity: 1; }
 }
 
-.hero-canvas { position: relative; z-index: 1; }
+.hd-scr { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.hd-scr img { width: 100%; height: 100%; }
+
+/* Selityslaatikon korostus. Sijainti on multi.webp-kuvakaappauksen mukaan:
+   jos kuva vaihtuu, tarkista top ja height. */
+.hd-ring {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: 57.4%;
+  height: 10.9%;
+  border-radius: 14px;
+  opacity: 0;
+  border: 2px solid var(--neon);
+  box-shadow: 0 0 18px rgba(255, 215, 0, .65), inset 0 0 12px rgba(255, 215, 0, .25);
+}
+
+.hd-page {
+  position: absolute;
+  z-index: 2;
+  left: calc(var(--bw) * -.78);
+  bottom: 5%;
+  width: var(--bw);
+  height: auto;
+  border-radius: 4px;
+  transform: rotate(-8deg);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, .6),
+              0 0 0 1px rgba(255, 255, 255, .12),
+              -6px 6px 0 -1px #D9CFBF;
+}
+
+/* Vaiheet. Kapealla näytöllä vain aktiivinen vaihe näkyy puhelimen
+   yläpuolella (--off-o: 0). Leveällä kaikki kolme ovat allekkain puhelimen
+   oikealla puolella (--off-o: 1). */
+.hd-steps {
+  list-style: none;
+  order: -1;
+  display: grid;
+  justify-items: center;
+  padding: 0;
+  margin: 0 auto 24px;
+  --off-o: 0;
+}
+.hd-steps li {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, .04);
+  color: var(--text-3);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.hd-steps b {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  flex: none;
+  font: 800 14px/1 var(--display);
+  background: rgba(255, 255, 255, .12);
+  color: var(--text-2);
+}
+
+@media (min-width: 860px) {
+  .hd { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 44px; }
+  .hd-stage { grid-column: 2; grid-row: 1; margin: 0; translate: none; }
+  .hd-steps { grid-column: 3; grid-row: 1; margin: 0; justify-items: start; gap: 12px; --off-o: 1; }
+  .hd-steps li { grid-area: auto; }
+}
+
+/* Aikajana */
+.hd * { animation-play-state: paused; }
+.hd.run * { animation-play-state: running; }
+
+.hd-page      { animation: hd-page var(--T) linear infinite; }
+.hd-drop      { animation: hd-drop var(--T) linear infinite; }
+.hd-gen       { animation: hd-gen var(--T) linear infinite; }
+.hd-qcard.q1  { animation: hd-q1 var(--T) linear infinite; }
+.hd-qcard.q2  { animation: hd-q2 var(--T) linear infinite; }
+.hd-qcard.q3  { animation: hd-q3 var(--T) linear infinite; }
+.hd-scr-q     { animation: hd-scrq var(--T) linear infinite; }
+.hd-scr-a     { animation: hd-scra var(--T) linear infinite; }
+.hd-ring      { animation: hd-ring var(--T) linear infinite; }
+.hd-steps .s1 { animation: hd-s1 var(--T) linear infinite; }
+.hd-steps .s2 { animation: hd-s2 var(--T) linear infinite; }
+.hd-steps .s3 { animation: hd-s3 var(--T) linear infinite; }
+.hd-steps .s1 b { animation: hd-b1 var(--T) linear infinite; }
+.hd-steps .s2 b { animation: hd-b2 var(--T) linear infinite; }
+.hd-steps .s3 b { animation: hd-b3 var(--T) linear infinite; }
+
+/* 1. Aineisto ilmestyy ja lentää puhelimeen (0–31 %) */
+@keyframes hd-page {
+  0%   { opacity: 0; transform: translateY(14px) rotate(-8deg); }
+  5%   { opacity: 1; transform: rotate(-8deg); }
+  15%  { opacity: 1; transform: rotate(-8deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  27%  { opacity: 1; transform: translate(calc(var(--pw) * .5 + var(--bw) * .28), calc(var(--bw) * .75 - var(--pw) * .978)) rotate(0deg) scale(.66); }
+  31%, 100% { opacity: 0; transform: translate(calc(var(--pw) * .5 + var(--bw) * .28), calc(var(--bw) * .75 - var(--pw) * .978)) rotate(0deg) scale(.5); }
+}
+@keyframes hd-drop {
+  0%, 24% { opacity: 1; transform: scale(1); }
+  29%, 100% { opacity: 0; transform: scale(1.12); }
+}
+/* 2. Aineistosta syntyy kysymyksiä (29–45 %) */
+@keyframes hd-gen {
+  0%, 28% { opacity: 0; }
+  31%, 42% { opacity: 1; }
+  45%, 100% { opacity: 0; }
+}
+@keyframes hd-q1 {
+  0%, 29% { opacity: 0; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1.3); }
+  34% { opacity: 1; transform: translate(-78%, 8%) rotate(-12deg); }
+  41% { opacity: 1; transform: translate(-80%, 4%) rotate(-13deg); animation-timing-function: ease-in; }
+  45%, 100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes hd-q2 {
+  0%, 30% { opacity: 0; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1.3); }
+  35% { opacity: 1; transform: translateY(-10%); }
+  41% { opacity: 1; transform: translateY(-14%); animation-timing-function: ease-in; }
+  45%, 100% { opacity: 0; transform: scale(1.5); }
+}
+@keyframes hd-q3 {
+  0%, 31% { opacity: 0; transform: scale(.3); animation-timing-function: cubic-bezier(.2, .9, .3, 1.3); }
+  36% { opacity: 1; transform: translate(78%, 8%) rotate(12deg); }
+  41% { opacity: 1; transform: translate(80%, 4%) rotate(13deg); animation-timing-function: ease-in; }
+  45%, 100% { opacity: 0; transform: scale(1.5); }
+}
+/* 3. Peli ilmestyy (44–70 %) */
+@keyframes hd-scrq {
+  0%, 43% { opacity: 0; transform: scale(.94); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  48%, 96% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1); }
+}
+/* 4. Vastaus ja selitys liukuvat päälle (70–96 %) */
+@keyframes hd-scra {
+  0%, 69% { opacity: 1; transform: translateX(102%); animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
+  75%, 96% { opacity: 1; transform: translateX(0); }
+  100% { opacity: 0; transform: translateX(0); }
+}
+@keyframes hd-ring {
+  0%, 78% { opacity: 0; transform: scale(1.04); }
+  81% { opacity: 1; transform: scale(1); }
+  85% { opacity: .45; }
+  89%, 95% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+/* Vaihepillerit */
+@keyframes hd-s1 {
+  0%, 29% { opacity: 1; color: #fff; border-color: var(--neon); background: rgba(255, 215, 0, .10); }
+  31%, 100% { opacity: var(--off-o); color: var(--text-3); border-color: var(--border); background: rgba(255, 255, 255, .04); }
+}
+@keyframes hd-s2 {
+  0%, 29% { opacity: var(--off-o); color: var(--text-3); border-color: var(--border); background: rgba(255, 255, 255, .04); }
+  31%, 68% { opacity: 1; color: #fff; border-color: var(--neon); background: rgba(255, 215, 0, .10); }
+  70%, 100% { opacity: var(--off-o); color: var(--text-3); border-color: var(--border); background: rgba(255, 255, 255, .04); }
+}
+@keyframes hd-s3 {
+  0%, 68% { opacity: var(--off-o); color: var(--text-3); border-color: var(--border); background: rgba(255, 255, 255, .04); }
+  70%, 97% { opacity: 1; color: #fff; border-color: var(--neon); background: rgba(255, 215, 0, .10); }
+  100% { opacity: var(--off-o); color: var(--text-3); border-color: var(--border); background: rgba(255, 255, 255, .04); }
+}
+@keyframes hd-b1 {
+  0%, 29% { background: var(--neon); color: #1a1400; }
+  31%, 100% { background: rgba(255, 255, 255, .12); color: var(--text-2); }
+}
+@keyframes hd-b2 {
+  0%, 29% { background: rgba(255, 255, 255, .12); color: var(--text-2); }
+  31%, 68% { background: var(--neon); color: #1a1400; }
+  70%, 100% { background: rgba(255, 255, 255, .12); color: var(--text-2); }
+}
+@keyframes hd-b3 {
+  0%, 68% { background: rgba(255, 255, 255, .12); color: var(--text-2); }
+  70%, 97% { background: var(--neon); color: #1a1400; }
+  100% { background: rgba(255, 255, 255, .12); color: var(--text-2); }
+}
+
+/* Vähennetty liike: pysäytyskuva, jossa aineisto ja peli näkyvät rinnakkain
+   ja kaikki kolme vaihetta ovat luettavissa. */
+@media (prefers-reduced-motion: reduce) {
+  .hd * { animation: none !important; }
+  .hd-drop, .hd-gen, .hd-scr-a, .hd-ring { display: none; }
+  .hd-scr-q { opacity: 1; }
+  .hd-steps { gap: 8px; }
+  .hd-steps li { grid-area: auto; }
+}
 
 
-/* --- 23. Kauppamerkit herossa ------------------------------------------- */
-/* Viralliset App Store- ja Google Play -merkit. Merkkejä ei saa muokata,
-   joten kultahehku tehdään drop-shadow-suotimella merkin ympärille —
-   se seuraa merkin pyöristettyjä kulmia, ei suorakulmiota. Molemmat
-   samankorkuisia, kuten kauppojen ohjeet edellyttävät. */
+/* --- 23. Latausnapit herossa -------------------------------------------- */
+/* Napeissa näkyy vain kaupan logo ja nimi, ei merkin yläriviä ("Download
+   on the" / "Get it on"), jotta kaksi nappia näyttävät yhdeltä parilta.
+
+   Kehys on oma. Logo ja nimi rajataan virallisista merkkikuvista: .sb-crop
+   näyttää kuvasta alueen (--x --y --w --h) kuvan omissa yksiköissä
+   (--iw × --ih) kertoimella --s skaalattuna. --k pienentää koko napin
+   kapealla näytöllä, jotta molemmat mahtuvat rinnakkain.
+
+   HUOM: Applen ja Googlen merkkiohjeet eivät salli merkkien muokkaamista.
+   Tämä on tietoinen valinta; viralliset merkit ovat edelleen kansiossa
+   assets/badges, jos niihin halutaan palata. */
 .store-badges {
   display: flex;
   flex-wrap: wrap;
@@ -975,7 +1192,14 @@ p { margin: 0; }
   margin-top: 30px;
 }
 .store-badge {
-  display: block;
+  --k: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: calc(10px * var(--k));
+  height: calc(54px * var(--k));
+  padding: 0 calc(18px * var(--k)) 0 calc(14px * var(--k));
+  background: #000;
+  border: 1px solid #A6A6A6;
   border-radius: 10px;
   transition: transform .2s ease, box-shadow .2s ease;
   /* EI filter: drop-shadow. Safari piirsi suodinkerroksen tummana
@@ -983,11 +1207,25 @@ p { margin: 0; }
   box-shadow: 0 0 16px rgba(255, 190, 35, .34),
               0 0 36px rgba(255, 165, 20, .18);
 }
-.store-badge img {
-  display: block;
-  height: clamp(40px, 11.4vw, 56px);
-  width: auto;
+@media (max-width: 420px) {
+  .store-badge { --k: .8; }
 }
+.sb-crop {
+  --z: calc(var(--s) * var(--k));
+  display: block;
+  flex: none;
+  background-repeat: no-repeat;
+  width: calc(var(--w) * var(--z) * 1px);
+  height: calc(var(--h) * var(--z) * 1px);
+  background-size: calc(var(--iw) * var(--z) * 1px) calc(var(--ih) * var(--z) * 1px);
+  background-position: calc(var(--x) * var(--z) * -1px) calc(var(--y) * var(--z) * -1px);
+}
+.sb-as { --iw: 119.664; --ih: 40; --s: 1.4; background-image: url("badges/appstore-en.svg"); }
+.sb-as.sb-logo { --x: 8.5; --y: 6.5; --w: 19.5; --h: 26; }
+.sb-as.sb-name { --x: 34; --y: 16; --w: 77.5; --h: 17.5; }
+.sb-gp { --iw: 478; --ih: 142; --s: .335; background-image: url("badges/googleplay-en.png"); }
+.sb-gp.sb-logo { --x: 28; --y: 20; --w: 92; --h: 102; }
+.sb-gp.sb-name { --x: 140; --y: 50; --w: 312; --h: 80; }
 .store-badge:hover {
   transform: translateY(-2px);
   box-shadow: 0 0 20px rgba(255, 190, 35, .5),

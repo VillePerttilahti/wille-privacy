@@ -53,7 +53,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=33">
+<link rel="stylesheet" href="assets/style.css?v=34">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -109,23 +109,45 @@
       </p>
 
       <div class="store-badges reveal">
-        <a class="store-badge" href="https://apps.apple.com/app/id6776587160" rel="noopener">
-          <img src="assets/badges/appstore-fi.svg" height="56" alt="Lataa App Storesta">
+        <a class="store-badge" href="https://apps.apple.com/app/id6776587160" rel="noopener" aria-label="Lataa App Storesta">
+          <span class="sb-crop sb-as sb-logo"></span><span class="sb-crop sb-as sb-name"></span>
         </a>
-        <a class="store-badge" href="https://play.google.com/store/apps/details?id=fi.wille.wille" rel="noopener">
-          <img src="assets/badges/googleplay-fi.png" height="56" alt="Lataa se Google Playsta">
+        <a class="store-badge" href="https://play.google.com/store/apps/details?id=fi.wille.wille" rel="noopener" aria-label="Lataa Google Playsta">
+          <span class="sb-crop sb-gp sb-logo"></span><span class="sb-crop sb-gp sb-name"></span>
         </a>
       </div>
       <p class="store-tagline reveal"><span>Aloita ilmaiseksi</span></p>
 
-      <div class="hero-figure hero-figure--anim glow-wrap reveal">
-        <canvas class="hero-canvas" width="912" height="1808" aria-hidden="true"></canvas>
-        <img class="hero-fallback" src="assets/hero/hero-poster.webp"
-             width="912" height="1808" alt="Will·e-sovelluksen etusivu iPhonessa">
-        <video class="hero-video" autoplay muted playsinline preload="auto"
-               aria-hidden="true" tabindex="-1">
-          <source src="assets/hero/hero.mp4" type="video/mp4">
-        </video>
+      <!-- Heron animaatio: aineisto -> kysymykset -> peli -> selitys.
+           Tyylit ja aikajana: style.css kohta 22. -->
+      <div class="hd reveal">
+        <div class="hd-stage">
+          <div class="hd-phone">
+            <div class="hd-screen">
+              <div class="hd-drop" aria-hidden="true">+</div>
+              <div class="hd-gen" aria-hidden="true">
+                <i class="hd-spark k1">✦</i><i class="hd-spark k2">✦</i><i class="hd-spark k3">✦</i><i class="hd-spark k4">✦</i>
+                <span class="hd-qcard q1">?</span><span class="hd-qcard q2">?</span><span class="hd-qcard q3">?</span>
+              </div>
+              <div class="hd-scr hd-scr-q">
+                <img src="assets/shots/fi/tvt.webp" width="900" height="1955"
+                     alt="Totta vai tarua -pelinäkymä, jossa kysymys aurinkokunnasta">
+              </div>
+              <div class="hd-scr hd-scr-a">
+                <img src="assets/shots/fi/multi.webp" width="900" height="1955"
+                     alt="Monivalintapeli selityksineen">
+                <span class="hd-ring" aria-hidden="true"></span>
+              </div>
+            </div>
+          </div>
+          <img class="hd-page" src="assets/shots/fi/book.webp" width="560" height="840"
+               alt="Opiskeluaineistoa aurinkokunnasta">
+        </div>
+        <ol class="hd-steps">
+          <li class="s1"><b>1</b><span>Lisää opiskeluaineisto</span></li>
+          <li class="s2"><b>2</b><span>Will·e tekee siitä pelin</span></li>
+          <li class="s3"><b>3</b><span>Jokainen vastaus selitetään</span></li>
+        </ol>
       </div>
     </div>
   </section>
@@ -342,6 +364,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=33"></script>
+<script src="assets/site.js?v=34"></script>
 </body>
 </html>
