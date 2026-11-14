@@ -892,6 +892,7 @@ p { margin: 0; }
   --T: 11s;                      /* koko silmukan kesto */
   --pw: min(292px, 62vw);        /* puhelimen leveys */
   --bw: min(170px, 30vw);        /* aineistosivun leveys */
+  --pl: .5;                      /* kuinka paljon sivusta on puhelimen vasemmalla puolella */
   margin: 48px 0 84px;
   display: flex;
   flex-direction: column;
@@ -901,7 +902,6 @@ p { margin: 0; }
   position: relative;
   width: var(--pw);
   margin-inline: auto;
-  translate: calc(var(--bw) * .36) 0;
 }
 /* Yksi hillitty kultahalo puhelimen takana. */
 .hd-stage::before {
@@ -984,13 +984,14 @@ p { margin: 0; }
 .hd-scr img { width: 100%; height: 100%; }
 
 /* Selityslaatikon korostus. Sijainti on multi.webp-kuvakaappauksen mukaan:
-   jos kuva vaihtuu, tarkista top ja height. */
+   kieliversiot eroavat, joten suomenkielinen sivu asettaa --ring-top ja
+   --ring-h itse. Jos kuva vaihtuu, tarkista molemmat. */
 .hd-ring {
   position: absolute;
   left: 3%;
   right: 3%;
-  top: 57.4%;
-  height: 10.9%;
+  top: var(--ring-top, 57.4%);
+  height: var(--ring-h, 10.9%);
   border-radius: 14px;
   opacity: 0;
   border: 2px solid var(--neon);
@@ -1000,7 +1001,7 @@ p { margin: 0; }
 .hd-page {
   position: absolute;
   z-index: 2;
-  left: calc(var(--bw) * -.78);
+  left: calc(var(--bw) * var(--pl) * -1);
   bottom: 5%;
   width: var(--bw);
   height: auto;
@@ -1050,7 +1051,7 @@ p { margin: 0; }
 }
 
 @media (min-width: 860px) {
-  .hd { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 44px; }
+  .hd { --pl: .78; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; column-gap: 44px; }
   .hd-stage { grid-column: 2; grid-row: 1; margin: 0; translate: none; }
   .hd-steps { grid-column: 3; grid-row: 1; margin: 0; justify-items: start; gap: 12px; --off-o: 1; }
   .hd-steps li { grid-area: auto; }
@@ -1081,8 +1082,8 @@ p { margin: 0; }
   0%   { opacity: 0; transform: translateY(14px) rotate(-8deg); }
   5%   { opacity: 1; transform: rotate(-8deg); }
   15%  { opacity: 1; transform: rotate(-8deg); animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
-  27%  { opacity: 1; transform: translate(calc(var(--pw) * .5 + var(--bw) * .28), calc(var(--bw) * .75 - var(--pw) * .978)) rotate(0deg) scale(.66); }
-  31%, 100% { opacity: 0; transform: translate(calc(var(--pw) * .5 + var(--bw) * .28), calc(var(--bw) * .75 - var(--pw) * .978)) rotate(0deg) scale(.5); }
+  27%  { opacity: 1; transform: translate(calc(var(--pw) * .5 + var(--bw) * (var(--pl) - .5)), calc(var(--bw) * .75 - var(--pw) * .978)) rotate(0deg) scale(.66); }
+  31%, 100% { opacity: 0; transform: translate(calc(var(--pw) * .5 + var(--bw) * (var(--pl) - .5)), calc(var(--bw) * .75 - var(--pw) * .978)) rotate(0deg) scale(.5); }
 }
 @keyframes hd-drop {
   0%, 24% { opacity: 1; transform: scale(1); }
