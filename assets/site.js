@@ -99,7 +99,7 @@ var PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=fi.wille.wil
      synkroninen, joten se ehtii tallentua ennen siirtymää. */
 
   Array.prototype.forEach.call(
-    document.querySelectorAll(".lang a[hreflang], .footer-links a[hreflang]"),
+    document.querySelectorAll(".lang a[hreflang], .footer-links a[hreflang], .lang-offer a[hreflang]"),
     function (a) {
       a.addEventListener("click", function () {
         try { localStorage.setItem("wille-kieli", a.getAttribute("hreflang")); }
@@ -107,6 +107,17 @@ var PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=fi.wille.wil
       });
     }
   );
+
+  /* Suomenkielisen etusivun kielipalkin sulkunappi: kävijä jää suomenkieliselle
+     sivulle, eikä palkkia näytetä hänelle enää. */
+  var palkinSulku = document.querySelector(".lang-offer button");
+  if (palkinSulku) {
+    palkinSulku.addEventListener("click", function () {
+      try { localStorage.setItem("wille-kieli", "fi"); } catch (e) {}
+      document.documentElement.className =
+        document.documentElement.className.replace(/\s*\btarjoa-en\b/, "");
+    });
+  }
 
   /* --- 5. Yläpalkin latausnappi ------------------------------------------ */
   /* Puhelimella ja tabletilla nappi vie suoraan kävijän omaan kauppaan.

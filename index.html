@@ -5,13 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
 <script>
-/* Kieliohjaus. Ajetaan <head>:ssä ennen renderöintiä, jotta suomenkielinen
-   sivu ei välähdä englanninkieliselle kävijälle.
+/* Kielivalinta. Ajetaan <head>:ssä ennen renderöintiä.
 
-   Järjestys on tarkoituksellinen — käyttäjän oma valinta voittaa aina:
-     1. ?lang= osoitteessa  -> ei ohjata (testaus, jaettavat linkit)
-     2. aiempi FI/EN-valinta -> noudatetaan sitä
-     3. ei valintaa          -> katsotaan selaimen kieli
+   Selaimen kielen perusteella EI ohjata. Googlebot ilmoittaa kielekseen
+   englannin, joten automaattinen ohjaus vei sen /en/-sivulle ja Google
+   tallensi tämän osoitteen sisällöksi englanninkielisen sivun. Suomenkielinen
+   teksti ei päätynyt hakuun lainkaan (todettu Search Consolesta 27.11.2026).
+
+   Muunkieliselle selaimelle näytetään sen sijaan yläreunan palkki
+   (.lang-offer), josta pääsee englanninkieliseen versioon.
+
+     1. ?lang= osoitteessa   -> ei tehdä mitään (testaus, jaettavat linkit)
+     2. kävijä valinnut EN   -> ohjataan /en/ (vain oma, tallennettu valinta)
+     3. kävijä valinnut FI   -> ei palkkia
+     4. ei valintaa, selain ei suomeksi -> näytetään palkki
    Tämä skripti on vain suomenkielisellä juurisivulla. /en/ ei ohjaa
    koskaan mihinkään, joten silmukkaa ei voi syntyä. */
 (function () {
@@ -19,10 +26,10 @@
     if (location.search.indexOf("lang=") !== -1) return;
     var valinta = null;
     try { valinta = localStorage.getItem("wille-kieli"); } catch (e) {}
-    if (valinta === "fi") return;
     if (valinta === "en") { location.replace("/en/"); return; }
+    if (valinta === "fi") return;
     var kieli = (navigator.language || "").toLowerCase();
-    if (kieli.indexOf("fi") !== 0) location.replace("/en/");
+    if (kieli.indexOf("fi") !== 0) document.documentElement.className += " tarjoa-en";
   } catch (e) {}
 })();
 </script>
@@ -33,7 +40,7 @@
 <link rel="canonical" href="https://will-e.app/">
 <link rel="alternate" hreflang="fi" href="https://will-e.app/">
 <link rel="alternate" hreflang="en" href="https://will-e.app/en/">
-<link rel="alternate" hreflang="x-default" href="https://will-e.app/">
+<link rel="alternate" hreflang="x-default" href="https://will-e.app/en/">
 
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Will·e">
@@ -53,15 +60,20 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=36">
+<link rel="stylesheet" href="assets/style.css?v=37">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "MobileApplication",
   "name": "Will\u00b7e",
   "url": "https://will-e.app/",
+  "description": "Tekoälyopettaja peruskoululaisille. Will·e tekee omasta opiskeluaineistosta harjoituskysymyksiä ja pelejä, selittää jokaisen vastauksen ja auttaa läksyissä chatissa.",
   "applicationCategory": "EducationalApplication",
-  "operatingSystem": "iOS",
+  "operatingSystem": "iOS, Android",
+  "installUrl": [
+    "https://apps.apple.com/app/id6776587160",
+    "https://play.google.com/store/apps/details?id=fi.wille.wille"
+  ],
   "inLanguage": ["fi", "en", "sv"],
   "audience": {
     "@type": "EducationalAudience",
@@ -84,6 +96,15 @@
 <body>
 <div class="starfield" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
+
+<!-- Näkyy vain, kun selaimen kieli ei ole suomi eikä kävijä ole vielä
+     valinnut kieltä (<head>:n skripti lisää html-elementtiin luokan
+     tarjoa-en). Linkki tallentaa valinnan EN, sulkunappi valinnan FI
+     (site.js kohta 4). Tyylit: style.css kohta 25. -->
+<div class="lang-offer" lang="en">
+  <a href="/en/" hreflang="en">This page is also available in English <span aria-hidden="true">→</span></a>
+  <button type="button" aria-label="Stay on the Finnish page">×</button>
+</div>
 
 <!-- ====================== YLÄPALKKI ====================== -->
 <header class="site-header">
@@ -197,7 +218,7 @@
              alt="Totta vai tarua -pelinäkymä, jossa kysymys aurinkokunnasta" loading="lazy">
         </span>
         <img class="book-page" src="assets/shots/fi/book.webp" width="560" height="840"
-             alt="Oppikirjan sivu aurinkokunnasta" loading="lazy">
+             alt="Opiskeluaineistoa aurinkokunnasta" loading="lazy">
         <svg class="book-arrow" viewBox="0 0 120 90" aria-hidden="true">
             <defs><linearGradient id="ba-fi" x1="0" y1="1" x2="1" y2="0">
               <stop offset="0" stop-color="#BF26B3"/><stop offset=".5" stop-color="#7D3BED"/><stop offset="1" stop-color="#2663EB"/></linearGradient></defs>
@@ -375,6 +396,6 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=36"></script>
+<script src="assets/site.js?v=37"></script>
 </body>
 </html>

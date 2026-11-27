@@ -1314,3 +1314,46 @@ section[id] { scroll-margin-top: 66px; }
   width: min(66px, 14vw);
   height: auto;
 }
+
+/* --- 25. Kielipalkki suomenkielisellä etusivulla ------------------------- */
+/* Näkyy vain, kun <head>:n skripti on lisännyt html-elementtiin luokan
+   tarjoa-en (selain ei suomeksi, ei aiempaa kielivalintaa). Palkki on
+   yläpalkin yläpuolella ja vierii pois; yläpalkki jää kiinni reunaan. */
+
+.lang-offer { display: none; }
+
+.tarjoa-en .lang-offer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: var(--ink-2);
+  border-bottom: 1px solid var(--border);
+  font-size: 14px;
+}
+
+.lang-offer a {
+  padding: 6px 4px;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+}
+.lang-offer a:hover { color: var(--neon); }
+
+.lang-offer button {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-2);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.lang-offer button:hover { background: var(--surface-2); color: var(--text); }
