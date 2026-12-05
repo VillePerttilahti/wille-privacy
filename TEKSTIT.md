@@ -136,6 +136,19 @@ App Storen suosio / vaikeus.
 - **USA:** kids games 69/83, math games 60/77, homework help 57/70,
   learning games 54/81, quiz 54/81, screen time 48/60. "ai tutor" vain 14/71.
 
+## Google Trends -ristiinvertailu (5.12.2026)
+
+Suhteellinen Google-haku, viimeiset 12 kk. Astron luvut ovat App Storesta,
+joten nämä kaksi eivät aina kulje samaan suuntaan.
+
+- **Suomi** (lasten pelit = 1): ai ~120, pelit ~48 (urheilua), tekoäly ~18,
+  quiz ~4, matikka ~3, kertotaulu ~1,5, älypelit ~1,3, ruutuaika ~1,3,
+  opi englantia ~0. Ei hakuja: tekoälyopettaja, oppimissovellus, läksyapu,
+  matikkapelit, oppimispelit, läksyt, sanakoe, muistikortit.
+- **USA** (ai tutor = 1): math games ~52, kids games ~18, study app ~11,
+  learning games ~3, screen time app ~1,8, quiz games ~1,5, homework help ~1,
+  learning games for kids ~0,3.
+
 ## Muut tekstit
 
 Nämä eivät ole taulukossa, mutta ne kannattaa tietää:
