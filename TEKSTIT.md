@@ -105,6 +105,37 @@ itsestään kun `assets/site.js`:n `APP_STORE_URL` täytetään.
 | nappi | Tulossa App Storeen | Coming to the App Store |
 | teksti | Julkaisu elokuussa 2026. | Launching August 2026. |
 
+## Usein kysyttyä (UKK / FAQ)
+
+Lisätty 5.12.2026 hakukoneita ja tekoälyhakuja varten. Jokainen kysymys on
+sivulla kahdesti: näkyvänä korttina ja `<head>`:n `FAQPage`-merkinnässä.
+**Muuta aina molemmat**, ja molemmilla kielillä.
+
+| | Suomi | English |
+|---|---|---|
+| otsikko | Usein kysyttyä ⏎ Will·estä | Frequently asked ⏎ questions |
+| kysymys | Mikä Will·e on? | What is Will·e? |
+| kysymys | Kenelle Will·e sopii? | Who is Will·e for? |
+| kysymys | Mitä aineita Will·ellä voi harjoitella? | Which subjects can you practise? |
+| kysymys | Paljonko Will·e maksaa? | How much does Will·e cost? |
+| kysymys | Onko Will·e turvallinen lapselle? | Is Will·e safe for children? |
+| kysymys | Miten ruutuajan ansaitseminen toimii? | How does earning screen time work? |
+
+Hinta (12,99 € / kk) on kolmessa paikassa: UKK-kortissa, `FAQPage`-merkinnässä
+ja suomenkielisen sivun `MobileApplication`-merkinnän `offers`-kohdassa.
+
+## Hakusanat (Astro, 5.12.2026)
+
+Sivun tekstit on kirjoitettu näiden mitattujen termien varaan. Luvut ovat
+App Storen suosio / vaikeus.
+
+- **Suomi:** ai 71/55, pelit 64/62, lasten pelit 60/38, tekoäly 58/37,
+  älypelit 55/37, opi englantia 55/34, matikka 54/19.
+  Ei kysyntää (suosio 5): läksyt, kokeet, koe, sanakoe, ruutuaika,
+  oppiminen, muistikortit.
+- **USA:** kids games 69/83, math games 60/77, homework help 57/70,
+  learning games 54/81, quiz 54/81, screen time 48/60. "ai tutor" vain 14/71.
+
 ## Muut tekstit
 
 Nämä eivät ole taulukossa, mutta ne kannattaa tietää:
