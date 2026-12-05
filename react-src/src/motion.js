@@ -189,10 +189,10 @@ import { galaksi, laskurit, valke } from "./islands.jsx";
     });
 
     /* 3e. Raketti ja kultainen vana: pysyvät ruudun keskikorkeudella ja
-           etenevät viivaa pitkin pysäkiltä toiselle. Puhelimella sama matka
-           kulkee ruudun vasenta reunaa (motion.css kohta 3). */
+           etenevät viivaa pitkin pysäkiltä toiselle. Vain leveällä näytöllä:
+           puhelimella ei ole keskiviivaa eikä reunassa tilaa raketille. */
 
-    if (rocket && trail) {
+    if (levea && rocket && trail) {
       var matkaST = {
         trigger: features,
         start: "top+=120 center",

@@ -67,17 +67,11 @@
 /* Pysäkki nousee viivan ja vanan päälle, raketti kulkee senkin yli. */
 .motion-on .stop { z-index: 1; }
 
-/* Puhelimella keskiviivaa ei ole (palstoja on yksi), joten matka kulkee
-   ruudun vasenta reunaa ja raketti on pienempi, ettei se peitä tekstiä. */
+/* Puhelimella keskiviivaa ei ole (palstoja on yksi) eikä raketti mahdu
+   reunaan tekstin viereen, joten matka näkyy vain leveällä näytöllä. */
 @media (max-width: 900px) {
   .journey-trail,
-  .journey-rocket { left: 11px; }
-
-  .journey-rocket {
-    width: 34px;
-    height: 34px;
-    margin: -17px 0 0 -17px;
-  }
+  .journey-rocket { display: none; }
 }
 
 /* --- 4. Valokeila vanhempien korteissa ---------------------------------- */
