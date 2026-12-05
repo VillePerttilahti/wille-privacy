@@ -149,6 +149,16 @@ joten nämä kaksi eivät aina kulje samaan suuntaan.
   learning games ~3, screen time app ~1,8, quiz games ~1,5, homework help ~1,
   learning games for kids ~0,3.
 
+## Bing-hakumäärät (Bing Webmaster Tools, 5.9.–2.12.2026)
+
+Todellisia näyttökertoja Bingissä kolmelta kuukaudelta.
+
+- tekoäly 19 000, kertotaulupelit 2 300, kertotaulu pelit 1 800,
+  kertotaulut 1 500, älypelit 1 200 (ilmaiset älypelit 3 000),
+  lasten pelit 659, kertotaulu 505, matikka pelit 410, matikka 323.
+  Ruutuaika: ei riittävästi dataa.
+- Englanniksi: times tables 308 000, math games 193 000.
+
 ## Muut tekstit
 
 Nämä eivät ole taulukossa, mutta ne kannattaa tietää:
