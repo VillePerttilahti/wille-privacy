@@ -159,6 +159,13 @@ Todellisia näyttökertoja Bingissä kolmelta kuukaudelta.
   Ruutuaika: ei riittävästi dataa.
 - Englanniksi: times tables 308 000, math games 193 000.
 
+## Sanastosäännöt (omistajan päätös 5.12.2026)
+
+- **Ei "koulukirja", "oppikirja", "matikankirja" tai "schoolbook".** Kirjat ovat
+  tekijänoikeuden suojaamia. Käytä "oma opiskeluaineisto" tai "omat muistiinpanot".
+- **Ei "opi englantia" tai "English vocabulary".** Kaikissa maissa ei opiskella
+  englantia. Käytä "opi kieliä" / "languages".
+
 ## Muut tekstit
 
 Nämä eivät ole taulukossa, mutta ne kannattaa tietää:
