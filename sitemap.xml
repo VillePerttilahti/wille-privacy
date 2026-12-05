@@ -90,4 +90,48 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/delete-account/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/poista-tili/"/>
   </url>
+
+  <!-- Aihesivut ja Tietoa-sivu (lisätty 5.12.2026) -->
+  <url>
+    <loc>https://will-e.app/kertotaulu/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/kertotaulu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/times-tables/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/times-tables/"/>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://will-e.app/en/times-tables/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/kertotaulu/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/times-tables/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/times-tables/"/>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://will-e.app/ruutuaika/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/ruutuaika/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/screen-time/"/>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://will-e.app/en/screen-time/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/ruutuaika/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/screen-time/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/screen-time/"/>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://will-e.app/tietoa/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/tietoa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/about/"/>
+    <lastmod>2026-12-05</lastmod>
+  </url>
+  <url>
+    <loc>https://will-e.app/en/about/</loc>
+    <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/tietoa/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/about/"/>
+    <lastmod>2026-12-05</lastmod>
+  </url>
 </urlset>

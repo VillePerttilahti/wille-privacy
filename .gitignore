@@ -1,0 +1,4 @@
+# Luonnokset eivät kuulu julkaistavaan sivustoon.
+luonnokset/
+react-src/node_modules/
+.DS_Store

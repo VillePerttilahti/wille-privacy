@@ -1357,3 +1357,14 @@ section[id] { scroll-margin-top: 66px; }
   cursor: pointer;
 }
 .lang-offer button:hover { background: var(--surface-2); color: var(--text); }
+
+
+/* 26. Tekstilinkit ominaisuuslohkoissa ja sisältösivujen listat ----------
+   Etusivun lohkoista linkataan aihesivuille (/kertotaulu/, /ruutuaika/).
+   Sisältösivut (body.guide) käyttävät legal-sivujen kuorta; listat saavat
+   saman värin ja rivivälin kuin kappaleet. Legal-sivuihin tämä ei vaikuta. */
+.feature-text a { color: var(--lilac); text-underline-offset: 3px; }
+.feature-text a:hover { color: var(--neon); }
+.guide .legal ol, .guide .legal ul { color: rgba(255, 255, 255, .76); line-height: 1.78; margin-top: 16px; padding-left: 1.3em; }
+.guide .legal li + li { margin-top: 8px; }
+.guide .legal th[scope="row"] { white-space: nowrap; }

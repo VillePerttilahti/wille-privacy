@@ -78,6 +78,20 @@ legal-sivut ovat litteitä tiedostoja repon juuressa:
 | Käyttöehdot | `/kayttoehdot.html` |
 | Privacy policy | `/privacy.html` |
 | Terms of service | `/terms.html` |
+| Kertotaulu-opas | `/kertotaulu/` ja `/en/times-tables/` |
+| Ruutuaika-opas | `/ruutuaika/` ja `/en/screen-time/` |
+| Tietoa / About | `/tietoa/` ja `/en/about/` |
+
+Kolme viimeistä paria lisättiin 5.12.2026 hakukoneita ja tekoälyhakuja
+varten. Ne käyttävät legal-sivujen kuorta ja `body`-luokkaa `guide`
+(style.css kohta 26). Kun lisäät uuden sivun, lisää se myös
+`sitemap.xml`:ään molemmilla kielillä.
+
+Juuressa oleva `3235a3e9021341f0b002ec13a48c5262.txt` on IndexNow-avain:
+sillä Bingille ilmoitetaan muuttuneet osoitteet. Älä poista sitä.
+
+Kansio `luonnokset/` (tiedote, viesti opettajille, kauppasivujen tekstit)
+on `.gitignore`:ssa eikä mene sivustolle.
 
 **Huomio:** vanhoissa legal-sivuissa kielenvaihtolinkit osoittivat
 päätteettömiin osoitteisiin (`/terms`, `/tietosuoja`). Jos päätteetön
