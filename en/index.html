@@ -14,13 +14,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Will·e">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="fi_FI">
 <meta property="og:url" content="https://will-e.app/en/">
 <meta property="og:title" content="Will·e – AI tutor for kids that turns study material into games">
 <meta property="og:description" content="Will·e turns studying into a game worth playing. Quiz games from your own study material, friend challenges and an AI tutor that answers any hour. Start for free.">
 <meta property="og:image" content="https://will-e.app/assets/og-image-en.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will·e – AI tutor for kids that turns study material into games">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Will·e – AI tutor for kids that turns study material into games">
+<meta name="twitter:description" content="Will·e turns studying into a game worth playing. Quiz games from your own study material, friend challenges and an AI tutor that answers any hour. Start for free.">
+<meta name="twitter:image" content="https://will-e.app/assets/og-image-en.png">
 <meta name="theme-color" content="#0B0620">
 
 <link rel="icon" href="../assets/icon.png">
@@ -35,25 +40,46 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  "name": "Will\u00b7e",
-  "url": "https://will-e.app/en/",
-  "description": "An AI tutor and study app for kids aged 7–16. Will·e turns notes and study material into quiz games, explains every answer and helps with homework in chat.",
-  "applicationCategory": "EducationalApplication",
-  "operatingSystem": "iOS, Android",
-  "installUrl": [
-    "https://apps.apple.com/app/id6776587160",
-    "https://play.google.com/store/apps/details?id=fi.wille.wille"
-  ],
-  "inLanguage": ["fi", "en", "sv"],
-  "audience": {
-    "@type": "EducationalAudience",
-    "educationalRole": "student"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "Ville Perttilahti"
-  }
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://will-e.app/#author",
+      "name": "Ville Perttilahti",
+      "url": "https://will-e.app/"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://will-e.app/en/#app",
+      "name": "Will\u00b7e",
+      "url": "https://will-e.app/en/",
+      "description": "An AI tutor and study app for kids aged 7–16. Will·e turns notes and study material into quiz games, explains every answer and helps with homework in chat.",
+      "image": "https://will-e.app/assets/icon.png",
+      "screenshot": [
+        "https://will-e.app/assets/shots/en/tvt.webp",
+        "https://will-e.app/assets/shots/en/multi.webp",
+        "https://will-e.app/assets/shots/en/chat.webp",
+        "https://will-e.app/assets/shots/en/history.webp"
+      ],
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "iOS, Android",
+      "installUrl": [
+        "https://apps.apple.com/app/id6776587160",
+        "https://play.google.com/store/apps/details?id=fi.wille.wille"
+      ],
+      "sameAs": [
+        "https://apps.apple.com/app/id6776587160",
+        "https://play.google.com/store/apps/details?id=fi.wille.wille"
+      ],
+      "inLanguage": ["fi", "en", "sv"],
+      "typicalAgeRange": "7-16",
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "author": { "@id": "https://will-e.app/#author" },
+      "isPartOf": { "@id": "https://will-e.app/#website" }
+    }
+  ]
 }
 </script>
 </head>
@@ -90,7 +116,7 @@
   <section class="hero" id="get">
     <div class="wrap">
 
-      <h1 class="reveal">Learn up to 2x faster<em>with a leading AI tutor</em></h1>
+      <h1 class="reveal">Learn up to 2x faster <em>with a leading AI tutor</em></h1>
 
       <p class="lead reveal">
         Will·e is an AI tutor for kids. It turns playing into studying, and studying into something worth playing.
@@ -159,7 +185,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Every school subject,<em>your own way to learn</em></h2>
+        <h2>Every school subject, <em>your own way to learn</em></h2>
         <p>
           Photograph pages or notes, or import a PDF or Word file. Will·e turns the content into quiz games and practice questions that help your child review exactly what is being covered at school, or what is coming up next.
         </p>
@@ -188,7 +214,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Every wrong answer<em>teaches</em></h2>
+        <h2>Every wrong answer <em>teaches</em></h2>
         <p>
           Will·e shows the right answer straight away and explains it. If you
           picked wrong, it also tells you why that particular option wasn't right.
@@ -205,7 +231,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Screen time is earned<em>by learning</em></h2>
+        <h2>Screen time is earned <em>by learning</em></h2>
         <p>
           Will·e keeps chosen apps closed until the practice is done. The parent picks the apps, the child unlocks them by studying.
         </p>
@@ -213,7 +239,7 @@
       <div class="feature-shot glow-wrap">
         <span class="shot">
           <img src="../assets/shots/en/applock.webp" width="645" height="1398"
-             alt="The App Lock screen" loading="lazy">
+             alt="App Lock settings: the apps to lock, the questions required and how much screen time is earned" loading="lazy">
         </span>
       </div>
     </article>
@@ -221,7 +247,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Need help with a topic?<em>Will·e answers in chat, any hour</em></h2>
+        <h2>Need help with a topic? <em>Will·e answers in chat, any hour</em></h2>
         <p>
           Your own AI tutor, there whenever you need someone to talk things through or want homework help.
         </p>
@@ -237,7 +263,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Track your own<em>progress</em></h2>
+        <h2>Track your own <em>progress</em></h2>
         <p>
           History shows day by day and week by week what has been practised and how it went. Parents can choose to receive an email summary: what is going well and which questions still need review.
         </p>
@@ -245,7 +271,7 @@
       <div class="feature-shot glow-wrap">
         <span class="shot">
           <img src="../assets/shots/en/history.webp" width="645" height="1398"
-             alt="The study history and calendar screen" loading="lazy">
+             alt="Study calendar with a summary of which questions are already mastered and which need more practice" loading="lazy">
         </span>
       </div>
     </article>
@@ -253,7 +279,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Travel through space<em>and learn about the planets</em></h2>
+        <h2>Travel through space <em>and learn about the planets</em></h2>
         <p>
           Every practice run moves the ship forward. Coins, ranks and win streaks turn revision into something you'll want to continue tomorrow.
         </p>
@@ -274,7 +300,7 @@
   <section class="parents" id="parents">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2>Your child gets an AI tutor.<em>You know it is safe.</em></h2>
+        <h2>Your child gets an AI tutor. <em>You know it is safe.</em></h2>
         <p>Will·e is safe and was designed for school-age children from the start, and it shows in every decision.</p>
       </div>
 

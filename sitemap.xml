@@ -6,11 +6,9 @@
   hreflang-merkinnän vaatimus: jos pari ei ole molemminpuolinen, Google
   jättää koko ryhmän huomiotta.
 
-  Tämä tiedosto on olemassa erityisesti siksi, että juurisivu ohjaa
-  englanninkieliset selaimet /en/-osoitteeseen. Googlen robotti ilmoittaa
-  kielekseen englannin, joten sekin ohjautuu. Sivukartta kertoo Googlelle
-  suoraan, että suomenkielinen sisältö on osoitteessa https://will-e.app/
-  eikä sen tarvitse löytää sitä ohjauksen läpi.
+  Juurisivu EI ohjaa selaimen kielen mukaan (ohjaus poistettiin 27.11.2026,
+  koska se vei Googlen robotin /en/-sivulle). Sivukartta kertoo silti
+  Googlelle suoraan, mikä osoite on minkä kielinen.
 
   lastmod on vihje, ei lupaus. Päivitä se kun sisältö oikeasti muuttuu.
 -->
@@ -23,7 +21,7 @@
     <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/"/>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -33,7 +31,7 @@
     <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/"/>
-    <lastmod>2026-11-27</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>

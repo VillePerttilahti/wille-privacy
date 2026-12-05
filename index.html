@@ -36,7 +36,7 @@
 
 
 <title>Will·e – tekoälyopettaja peruskoululaisille</title>
-<meta name="description" content="Will·e tekee koealueesta harjoituskysymyksiä ja kaverihaasteita. Kuvaa, pelaa, haasta kaveri. Peruskoulun 1.–9. luokille. Ensimmäinen viikko ilmaiseksi.">
+<meta name="description" content="Will·e on tekoälyopettaja 1.–9. luokkalaisille. Se tekee opiskeluaineistosta pelejä ja harjoituskysymyksiä ja selittää jokaisen vastauksen. 7 päivää ilmaiseksi.">
 <link rel="canonical" href="https://will-e.app/">
 <link rel="alternate" hreflang="fi" href="https://will-e.app/">
 <link rel="alternate" hreflang="en" href="https://will-e.app/en/">
@@ -45,13 +45,18 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Will·e">
 <meta property="og:locale" content="fi_FI">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:url" content="https://will-e.app/">
 <meta property="og:title" content="Will·e – tekoälyopettaja peruskoululaisille">
 <meta property="og:description" content="Will·e muuttaa opiskelun peliksi. Harjoituskysymykset, kaverihaasteet ja oma opettaja ympäri vuorokauden. Ensimmäinen viikko ilmaiseksi.">
 <meta property="og:image" content="https://will-e.app/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Will·e – tekoälyopettaja peruskoululaisille">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Will·e – tekoälyopettaja peruskoululaisille">
+<meta name="twitter:description" content="Will·e muuttaa opiskelun peliksi. Harjoituskysymykset, kaverihaasteet ja oma opettaja ympäri vuorokauden. Ensimmäinen viikko ilmaiseksi.">
+<meta name="twitter:image" content="https://will-e.app/assets/og-image.png">
 <meta name="theme-color" content="#0B0620">
 
 <link rel="icon" href="assets/icon.png">
@@ -66,31 +71,60 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "MobileApplication",
-  "name": "Will\u00b7e",
-  "url": "https://will-e.app/",
-  "description": "Tekoälyopettaja peruskoululaisille. Will·e tekee omasta opiskeluaineistosta harjoituskysymyksiä ja pelejä, selittää jokaisen vastauksen ja auttaa läksyissä chatissa.",
-  "applicationCategory": "EducationalApplication",
-  "operatingSystem": "iOS, Android",
-  "installUrl": [
-    "https://apps.apple.com/app/id6776587160",
-    "https://play.google.com/store/apps/details?id=fi.wille.wille"
-  ],
-  "inLanguage": ["fi", "en", "sv"],
-  "audience": {
-    "@type": "EducationalAudience",
-    "educationalRole": "student"
-  },
-  "author": {
-    "@type": "Person",
-    "name": "Ville Perttilahti"
-  },
-  "offers": {
-    "@type": "Offer",
-    "price": "12.99",
-    "priceCurrency": "EUR",
-    "description": "Will\u00b7e Pro, kuukausitilaus. Ensimm\u00e4inen viikko ilmaiseksi."
-  }
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://will-e.app/#website",
+      "url": "https://will-e.app/",
+      "name": "Will\u00b7e",
+      "alternateName": ["Will-e", "will-e.app"],
+      "inLanguage": ["fi", "en"],
+      "publisher": { "@id": "https://will-e.app/#author" }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://will-e.app/#author",
+      "name": "Ville Perttilahti",
+      "url": "https://will-e.app/"
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://will-e.app/#app",
+      "name": "Will\u00b7e",
+      "url": "https://will-e.app/",
+      "description": "Tekoälyopettaja peruskoululaisille. Will·e tekee omasta opiskeluaineistosta harjoituskysymyksiä ja pelejä, selittää jokaisen vastauksen ja auttaa läksyissä chatissa.",
+      "image": "https://will-e.app/assets/icon.png",
+      "screenshot": [
+        "https://will-e.app/assets/shots/fi/tvt.webp",
+        "https://will-e.app/assets/shots/fi/multi.webp",
+        "https://will-e.app/assets/shots/fi/chat.webp",
+        "https://will-e.app/assets/shots/fi/history.webp"
+      ],
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "iOS, Android",
+      "installUrl": [
+        "https://apps.apple.com/app/id6776587160",
+        "https://play.google.com/store/apps/details?id=fi.wille.wille"
+      ],
+      "sameAs": [
+        "https://apps.apple.com/app/id6776587160",
+        "https://play.google.com/store/apps/details?id=fi.wille.wille"
+      ],
+      "inLanguage": ["fi", "en", "sv"],
+      "typicalAgeRange": "7-16",
+      "audience": {
+        "@type": "EducationalAudience",
+        "educationalRole": "student"
+      },
+      "author": { "@id": "https://will-e.app/#author" },
+      "offers": {
+        "@type": "Offer",
+        "price": "12.99",
+        "priceCurrency": "EUR",
+        "description": "Will\u00b7e Pro, kuukausitilaus. Ensimm\u00e4inen viikko ilmaiseksi."
+      }
+    }
+  ]
 }
 </script>
 </head>
@@ -136,7 +170,7 @@
   <section class="hero" id="lataa">
     <div class="wrap">
 
-      <h1 class="reveal">Opi jopa 2x nopeammin<em>Johtavan tekoälyopettajan kanssa</em></h1>
+      <h1 class="reveal">Opi jopa 2x nopeammin <em>Johtavan tekoälyopettajan kanssa</em></h1>
 
       <p class="lead reveal">
         Will·e muuttaa pelaamisen opiskeluksi ja opiskelun hauskaksi pelaamiseksi.
@@ -205,7 +239,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Kaikki kouluaineet,<em>oma tapa oppia</em></h2>
+        <h2>Kaikki kouluaineet, <em>oma tapa oppia</em></h2>
         <p>
           Kuvaa sivuja tai muistiinpanoja, tai tuo PDF- tai Word-tiedosto. Will·e tekee sisällöstä harjoituskysymyksiä, joiden avulla lapsi kertaa juuri koulussa käsiteltäviä tai tulevia asioita.
         </p>
@@ -234,7 +268,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Jokainen väärä vastaus<em>opettaa</em></h2>
+        <h2>Jokainen väärä vastaus <em>opettaa</em></h2>
         <p>
           Will·e näyttää heti oikean vastauksen ja selittää sen. Jos valitsit
           väärin, se kertoo lisäksi miksi juuri se vaihtoehto ei ollut oikea.
@@ -251,7 +285,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Ruutuaika ansaitaan<em>oppimalla</em></h2>
+        <h2>Ruutuaika ansaitaan <em>oppimalla</em></h2>
         <p>
           Will·e pitää valitut sovellukset kiinni, kunnes harjoittelu on tehty. Vanhempi valitsee sovellukset, lapsi avaa ne itse opiskelemalla.
         </p>
@@ -259,7 +293,7 @@
       <div class="feature-shot glow-wrap">
         <span class="shot">
           <img src="assets/shots/fi/applock.webp" width="645" height="1398"
-             alt="App Lock -näkymä" loading="lazy">
+             alt="App Lock -asetukset: lukittavat sovellukset, vaadittavat kysymykset ja ansaittavan ruutuajan kesto" loading="lazy">
         </span>
       </div>
     </article>
@@ -267,7 +301,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Tarvitsetko tukea oppimiseen?<em>Will·e auttaa chatissa ympäri vuorokauden</em></h2>
+        <h2>Tarvitsetko tukea oppimiseen? <em>Will·e auttaa chatissa ympäri vuorokauden</em></h2>
         <p>
           Sinulla on käytössäsi oma opettaja aina kun tarvitset juttukaveria tai apua läksyissä.
         </p>
@@ -283,7 +317,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Seuraa omaa<em>oppimista</em></h2>
+        <h2>Seuraa omaa <em>oppimista</em></h2>
         <p>
           Historia näyttää päivä- ja viikkotasolla, mitä on harjoiteltu ja miten meni. Vanhempi saa halutessaan sähköpostiinsa yhteenvedon: mikä sujuu vahvasti ja mitkä kysymykset kaipaavat vielä kertausta.
         </p>
@@ -291,7 +325,7 @@
       <div class="feature-shot glow-wrap">
         <span class="shot">
           <img src="assets/shots/fi/history.webp" width="645" height="1398"
-             alt="Opiskeluhistoria ja kalenterinäkymä" loading="lazy">
+             alt="Opiskelukalenteri ja yhteenveto siitä, mitkä kysymykset osataan jo ja mitkä kaipaavat harjoitusta" loading="lazy">
         </span>
       </div>
     </article>
@@ -299,7 +333,7 @@
       <span class="stop" aria-hidden="true"></span>
       <div class="feature-text">
         <span class="rule" aria-hidden="true"></span>
-        <h2>Matkaa avaruudessa<em>ja opi planeetoista</em></h2>
+        <h2>Matkaa avaruudessa <em>ja opi planeetoista</em></h2>
         <p>
           Jokainen harjoituskerta vie eteenpäin. Kolikot, arvoasteikko ja voittoputki tekevät kertaamisesta jotain, mitä haluat jatkaa huomennakin.
         </p>
@@ -318,7 +352,7 @@
   <section class="parents" id="vanhemmille">
     <div class="wrap">
       <div class="section-head reveal">
-        <h2>Lapsi saa oman opettajan.<em>Sinä tiedät että se on turvallinen.</em></h2>
+        <h2>Lapsi saa oman opettajan. <em>Sinä tiedät että se on turvallinen.</em></h2>
         <p>Will·e on turvallinen ja suunniteltu alusta lähtien peruskouluikäisille, ja se näkyy jokaisessa ratkaisussa.</p>
       </div>
 
