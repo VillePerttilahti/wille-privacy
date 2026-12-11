@@ -1369,7 +1369,32 @@ section[id] { scroll-margin-top: 66px; }
 .guide .legal li + li { margin-top: 8px; }
 .guide .legal th[scope="row"] { white-space: nowrap; }
 
-/* 27. Heron otsikon rivitys -------------------------------------------------
-   Pitkä ensimmäinen rivi jaetaan tasapituisiksi riveiksi, jottei viimeinen
-   sana jää yksin omalle rivilleen. */
-.hero h1 { text-wrap: balance; }
+/* 27. Heron otsikko ja ingressi -------------------------------------------
+   Otsikko on kolmirivinen lause, jonka viimeinen (kultainen) rivi on
+   väitteen kärki. Siksi kultainen rivi on samaa kokoa kuin valkoiset rivit
+   eikä pienempi, ja rivit tasataan, jottei yksittäinen sana jää yksin.
+
+   Puhelimella otsikko oli aiemmin 24 px ja ingressi 17 px: ero oli niin
+   pieni, että otsikko näytti leipätekstiltä. Nyt otsikko on noin 28 px,
+   kultainen rivi samaa kokoa (aiemmin 20 px) ja ingressi 16 px, ja ingressi on kapeampi palsta. */
+.hero h1 { text-wrap: balance; letter-spacing: -.02em; }
+.hero h1 em { font-size: 1em; margin-top: .1em; }
+.hero .lead { text-wrap: pretty; }
+
+@media (max-width: 640px) {
+  .hero { padding-top: 44px; }
+  .hero h1 {
+    /* 7.6vw on suurin koko, jolla rivi "jotka oppivat eri tavalla," mahtuu
+       yhdelle riville 320–640 px leveillä näytöillä. Jos otsikko vaihtuu,
+       mittaa pisin rivi uudelleen. */
+    font-size: min(7.6vw, 2.6rem);
+    line-height: 1.08;
+    margin-top: 8px;
+  }
+  .hero .lead {
+    font-size: 1rem;
+    line-height: 1.6;
+    max-width: 34ch;
+    margin: 20px auto 30px;
+  }
+}
