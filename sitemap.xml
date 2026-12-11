@@ -21,7 +21,7 @@
     <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -31,7 +31,7 @@
     <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -104,7 +104,7 @@
     <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/kertotaulu/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/times-tables/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/times-tables/"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
   </url>
   <url>
     <loc>https://will-e.app/ruutuaika/</loc>
@@ -132,6 +132,13 @@
     <xhtml:link rel="alternate" hreflang="fi" href="https://will-e.app/tietoa/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/about/"/>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-11</lastmod>
+  </url>
+  <!-- Vain englanniksi (lisätty 11.12.2026) -->
+  <url>
+    <loc>https://will-e.app/en/quiz-maker/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://will-e.app/en/quiz-maker/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://will-e.app/en/quiz-maker/"/>
+    <lastmod>2026-12-11</lastmod>
   </url>
 </urlset>

@@ -81,6 +81,7 @@ legal-sivut ovat litteitä tiedostoja repon juuressa:
 | Kertotaulu-opas | `/kertotaulu/` ja `/en/times-tables/` |
 | Ruutuaika-opas | `/ruutuaika/` ja `/en/screen-time/` |
 | Tietoa / About | `/tietoa/` ja `/en/about/` |
+| AI quiz maker (vain englanniksi) | `/en/quiz-maker/` |
 
 Kolme viimeistä paria lisättiin 5.12.2026 hakukoneita ja tekoälyhakuja
 varten. Ne käyttävät legal-sivujen kuorta ja `body`-luokkaa `guide`

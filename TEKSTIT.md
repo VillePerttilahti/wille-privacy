@@ -159,6 +159,21 @@ Todellisia näyttökertoja Bingissä kolmelta kuukaudelta.
   Ruutuaika: ei riittävästi dataa.
 - Englanniksi: times tables 308 000, math games 193 000.
 
+## Englanninkieliset Bing-hakumäärät (11.9.–8.12.2026)
+
+Näyttökerrat koko maailmasta. Englanninkielinen sivusto on kirjoitettu näiden varaan.
+
+- Isot mutta väärä yleisö (ilmaisia selainpelejä): times tables 335 000,
+  math games 194 000, times tables games 117 000, math games for kids 13 000.
+- Will·eä vastaavat työkaluhaut: study ai 23 000, homework helper 20 000,
+  quiz maker 17 000, ai homework helper 12 600, study apps 4 900,
+  ai tutor 4 300, ai quiz maker 2 300, homework help 2 100,
+  ai quiz generator 1 800.
+- adhd apps for kids: ei riittävästi dataa.
+
+"(AI)" sanan tekoäly perässä poistettiin suomenkieliseltä sivulta 11.12.2026:
+pelkällä sanalla "ai" ei voi sijoittua Googlessa, ja toisto oli kömpelöä.
+
 ## Sanastosäännöt (omistajan päätös 5.12.2026)
 
 - **Ei "koulukirja", "oppikirja", "matikankirja" tai "schoolbook".** Kirjat ovat
