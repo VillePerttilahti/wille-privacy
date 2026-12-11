@@ -22,7 +22,7 @@ itsestään kun `assets/site.js`:n `APP_STORE_URL` täytetään.
 |---|---|---|
 | nappi | Tulossa App Storeen | Coming to the App Store |
 | teksti | 1.–9. luokka · Suomi, ruotsi, englanti | Ages 7–16 · Finnish, Swedish, English |
-| otsikko | Suunniteltu ADHD-lapsille, ⏎ rakennettu kaikille. | Designed for kids with ADHD, ⏎ built for everyone. |
+| otsikko | Suunniteltu lapsille, jotka oppivat eri tavalla, ⏎ rakennettu kaikille. | Designed for kids who learn differently, ⏎ built for everyone. |
 | teksti | Will·e on lasten oppimissovellus, jossa tekoäly tekee lapsen omasta aineistosta pelejä. Yksi kysymys kerrallaan, omaan tahtiin. Matikka, kielet ja kaikki kouluaineet 1.–9. luokalle. | Will·e is a study app for kids where AI turns your child's own material into games. One question at a time, at your own pace. Math, languages and every school subject, for ages 7–16. |
 | nappi | Tulossa App Storeen | Coming to the App Store |
 | teksti | Julkaisu syksyllä 2026. | Launching August 2026. |

@@ -1368,3 +1368,8 @@ section[id] { scroll-margin-top: 66px; }
 .guide .legal ol, .guide .legal ul { color: rgba(255, 255, 255, .76); line-height: 1.78; margin-top: 16px; padding-left: 1.3em; }
 .guide .legal li + li { margin-top: 8px; }
 .guide .legal th[scope="row"] { white-space: nowrap; }
+
+/* 27. Heron otsikon rivitys -------------------------------------------------
+   Pitkä ensimmäinen rivi jaetaan tasapituisiksi riveiksi, jottei viimeinen
+   sana jää yksin omalle rivilleen. */
+.hero h1 { text-wrap: balance; }
